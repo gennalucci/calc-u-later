@@ -23,13 +23,18 @@ const calculator = document.getElementById("main-container");
 const display = document.getElementById("display-container");
 const numpad = document.getElementById("numpad-container");
 const operatorDivs = document.querySelectorAll('.operator-buttons');
+const clearEntry = document.getElementById("clear-entry-button");
+const clearAll = document.getElementById("clear-entry-button");
 
 function storeNumber(num) {
   if (operator === "") {
-  	numOne += num;           
+  	numOne += num; 
+		display.textContent = numOne;          
     console.log('Saved firstNumber:', numOne);
   } else {
     numTwo += num;
+		// display.textContent = numOne + " " + operator + " " + numTwo;  
+		display.textContent += " " + numTwo;
     console.log('Saved secondNumber:', numTwo);
   }
 }
@@ -61,23 +66,25 @@ function operate() {
     result = add(first, second);
   } else if (operator === "-") {
     result = subtract(first, second);
-  } else if (operator === "x") {
+  } else if (operator === "X") {
     result = multiply(first, second);
   } else if (operator === "/") {
     result = divide(first, second);
   }
 	console.log('Result:', result);
+	display.textContent = result;
 }
 
 operatorDivs.forEach((div) => {
   div.addEventListener('click', (event) => {
-    // Read the text inside the clicked div ("+", "-", "*", "/", or "=") and store to clickedOperator
+    // Read the text inside the clicked div ("+", "-", "X", "/", or "=") and store to clickedOperator
     const clickedOperator = event.target.textContent;
     // Pass value of the clicked operator to the store operator function
 		if (clickedOperator === "=") {
 			operate();
 		} else {
 			storeOperator(clickedOperator);
+			display.textContent += " " + `${clickedOperator}`;
 		}
   });
 });
