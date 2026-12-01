@@ -31,11 +31,11 @@ body {
 	height: 450px;
 }
 
-.number-btn {
+.number-btn, .operator-buttons {
 	width: 32px;
 	height: 32px;
 }
 
-#main-container, #display-container, #numpad-container, .number-btn {
+#main-container, #display-container, #numpad-container, .number-btn, .operator-buttons {
 	border: solid 2px black;
 }
