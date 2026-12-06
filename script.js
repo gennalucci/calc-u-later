@@ -20,7 +20,7 @@ let operator = "";
 let result = 0;
 
 const calculator = document.getElementById("main-container");
-const display = document.getElementById("display-container");
+const display = document.getElementById("display");
 const numpad = document.getElementById("numpad-container");
 const operatorDivs = document.querySelectorAll('.operator-buttons');
 const clearEntryButton = document.getElementById("clear-entry-button");

@@ -20,8 +20,16 @@ body {
 }
 
 #display-container {
+	display: flex;
+	justify-content: center;
+	align-items: center;
 	width: auto;
 	height: 150px;
+}
+
+#display {
+	width: 80%;
+	height: 80%;
 }
 
 #numpad-container {
@@ -36,6 +44,6 @@ body {
 	height: 32px;
 }
 
-#main-container, #display-container, #numpad-container, .number-btn, .operator-buttons, .clear-buttons {
+#main-container, #display-container, #display, #numpad-container, .number-btn, .operator-buttons, .clear-buttons {
 	border: solid 2px black;
 }
