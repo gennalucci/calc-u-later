@@ -15,27 +15,52 @@ function divide(a, b) {
 }
 
 let numOne = "";
-let operator = "";
 let numTwo = "";
+let operator = "";
 let result = 0;
 
 const calculator = document.getElementById("main-container");
 const display = document.getElementById("display-container");
 const numpad = document.getElementById("numpad-container");
 const operatorDivs = document.querySelectorAll('.operator-buttons');
-const clearEntry = document.getElementById("clear-entry-button");
-const clearAll = document.getElementById("clear-entry-button");
+const clearEntryButton = document.getElementById("clear-entry-button");
+const clearAllButtn = document.getElementById("clear-all-button");
+
+function clearEntry() {
+	let currentEntry = display.textContent;
+	currentEntry = display.textContent.trim().slice(0, -1); // Removes the last character in the display content
+	display.textContent = currentEntry; // Updates the display 
+	const lastChar = currentEntry.trim().slice(-1);
+	if (lastChar === "+" || lastChar === "-" || lastChar === "X" || lastChar === "/") { // Updates global variables for calculations once an entry is erased
+		numTwo = "";
+	} else {
+		numOne = currentEntry; // Updates the first number of the current operation to what is on the display
+	}
+	console.log(numOne);
+}
+
+clearEntryButton.addEventListener("click", () => {
+	clearEntry();
+});
+
+function clearAll() {
+	numOne = "";
+	numTwo = "";
+	operator = "";
+	display.textContent = "";
+}
+
+clearAllButtn.addEventListener("click", () => {
+	clearAll();
+});
 
 function storeNumber(num) {
   if (operator === "") {
-  	numOne += num; 
+  	numOne += num; //numOne and numTwo are strings to allow for additional digits to be concatendated until an operator is chosen
 		display.textContent = numOne;          
-    console.log('Saved firstNumber:', numOne);
   } else {
     numTwo += num;
-		// display.textContent = numOne + " " + operator + " " + numTwo;  
 		display.textContent += " " + numTwo;
-    console.log('Saved secondNumber:', numTwo);
   }
 }
 
@@ -55,11 +80,11 @@ function createNumPad(size) {
 createNumPad(9);
 
 function storeOperator(op) {
-  operator = op; // Saves "+", "-", "*", or "/" into the shared variable
+  operator = op; // Saves "+", "-", "X", or "/" into the shared variable
 }
 
 function operate() {
-	const first = Number(numOne);
+	const first = Number(numOne); // Converts both variables from strings to numbers
   const second = Number(numTwo);
 
 	if (operator === "+") {
@@ -71,8 +96,10 @@ function operate() {
   } else if (operator === "/") {
     result = divide(first, second);
   }
-	console.log('Result:', result);
 	display.textContent = result;
+	numOne = String(result);
+	numTwo = "";
+	operator = "";
 }
 
 operatorDivs.forEach((div) => {
