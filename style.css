@@ -44,6 +44,11 @@ body {
 	height: 32px;
 }
 
-#main-container, #display-container, #display, #numpad-container, .number-btn, .operator-buttons, .clear-buttons {
+#main-container, #display, .number-btn, .operator-buttons, .clear-buttons {
 	border: solid 2px black;
+}
+
+#row-1, #row-2, #row-3, #row-4, #row-5 {
+	display: flex;
+	justify-content: space-evenly;
 }

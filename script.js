@@ -21,10 +21,10 @@ let result = 0;
 
 const calculator = document.getElementById("main-container");
 const display = document.getElementById("display");
-const numpad = document.getElementById("numpad-container");
 const operatorDivs = document.querySelectorAll('.operator-buttons');
 const clearEntryButton = document.getElementById("clear-entry-button");
 const clearAllButtn = document.getElementById("clear-all-button");
+
 
 function clearEntry() {
 	let currentEntry = display.textContent;
@@ -60,24 +60,17 @@ function storeNumber(num) {
 		display.textContent = numOne;          
   } else {
     numTwo += num;
-		display.textContent += " " + numTwo;
+		display.textContent = " " + numTwo;
   }
 }
 
-function createNumPad(size) {
-	for (let i = 0; i < size + 1; i++) {
-		const numberBtn = document.createElement("div");
-		numberBtn.classList.add("number-btn");
-		numberBtn.id = `btn-${i}`;
-		numberBtn.textContent = `${i}`;
-		numberBtn.addEventListener("click", () => {
-			storeNumber(i);
-		});
-		numpad.appendChild(numberBtn);
-	}
+// Add event listeners to each button numbered 0 though 9
+for (let i = 0; i < 10; i++) {
+	const numberBtn = document.getElementById(`btn-${i}`);
+	numberBtn.addEventListener("click", () => {
+		storeNumber(i);
+	});
 }
-
-createNumPad(9);
 
 function storeOperator(op) {
   operator = op; // Saves "+", "-", "X", or "/" into the shared variable
