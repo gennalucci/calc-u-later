@@ -72,8 +72,9 @@ for (let i = 0; i < 10; i++) {
 	});
 }
 
+// Saves "+", "-", "X", or "/" into the shared variable
 function storeOperator(op) {
-  operator = op; // Saves "+", "-", "X", or "/" into the shared variable
+  operator = op; 
 }
 
 function operate() {
