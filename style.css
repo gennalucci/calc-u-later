@@ -17,6 +17,7 @@ body {
 	height: 600px;
 	width: 400px;
 	padding-bottom: 16px;
+	background-color: #A0CDEE;
 }
 
 #display-container {
@@ -28,8 +29,12 @@ body {
 }
 
 #display {
+	padding: 8px 0px 0px 8px;
 	width: 368px;
 	height: 80%;
+	background-color: #E6E7F6;
+	font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+	font-size: 1.5rem;
 }
 
 #numpad-container {
@@ -55,9 +60,14 @@ body {
 	height: 72px;
 	display: flex;
 	justify-content: center;
+	font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 500;
 	align-items: center;
+	background-color: #ECF5FC;
 }
 
 .XL-buttons {
 	flex: 2 0 16px;
+	background-color: #BE92DA;
+	color: white;
 }

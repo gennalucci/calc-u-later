@@ -60,7 +60,7 @@ function storeNumber(num) {
 		display.textContent = numOne;          
   } else {
     numTwo += num;
-		display.textContent = " " + numTwo;
+		display.textContent = numOne + " " + operator + " " + numTwo;
   }
 }
 
